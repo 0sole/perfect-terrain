@@ -71,8 +71,8 @@ configurations {
 
 dependencies {
     // Dev-client performance, LOD horizon, shaders, map, zoom & biome testing mods (loaded in runClient only, never bundled into our mod JAR)
-    localRuntime "maven.modrinth:sodium:mc1.21.1-0.8.15-neoforge"
-    localRuntime "maven.modrinth:iris:KduFYu4t"
+    localRuntime "maven.modrinth:sodium:Pb3OXVqC"
+    localRuntime "maven.modrinth:iris:t3ruzodq"
     localRuntime "maven.modrinth:distanthorizons:BoqqUsRP"
     localRuntime "maven.modrinth:lithium:mc1.21.1-0.15.4-neoforge"
     localRuntime "maven.modrinth:ferrite-core:7.0.3-neoforge"
