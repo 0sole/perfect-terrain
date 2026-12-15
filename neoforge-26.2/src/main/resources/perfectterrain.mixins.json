@@ -6,8 +6,10 @@
   "mixins": [
     "RandomStateMixin",
     "NoiseBasedChunkGeneratorMixin",
+    "AquiferMixin",
     "MultiNoiseBiomeSourceMixin",
-    "OreFeatureMixin"
+    "OreFeatureMixin",
+    "MinecraftServerMixin"
   ],
   "client": [
     "CreateWorldScreenMixin"

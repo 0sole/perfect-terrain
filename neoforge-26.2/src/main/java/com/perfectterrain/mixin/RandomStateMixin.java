@@ -2,6 +2,7 @@ package com.perfectterrain.mixin;
 
 import com.perfectterrain.core.TerrainConfig;
 import com.perfectterrain.world.PerfectTerrainDensityFunction;
+import com.perfectterrain.world.PerfectTerrainPreliminaryDensityFunction;
 import com.perfectterrain.world.TerrainWorldState;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.world.level.block.Blocks;
@@ -39,6 +40,8 @@ public abstract class RandomStateMixin {
         }
         TerrainConfig cfg = TerrainWorldState.getActiveConfig();
         NoiseRouter old = this.router;
+        PerfectTerrainPreliminaryDensityFunction prelim = new PerfectTerrainPreliminaryDensityFunction(
+                old.preliminarySurfaceLevel(), levelSeed, cfg);
         PerfectTerrainDensityFunction sculpted = new PerfectTerrainDensityFunction(
                 old.finalDensity(), levelSeed, cfg);
 
@@ -53,7 +56,7 @@ public abstract class RandomStateMixin {
                 old.erosion(),
                 old.depth(),
                 old.ridges(),
-                old.preliminarySurfaceLevel(),
+                prelim,
                 sculpted,
                 old.veinToggle(),
                 old.veinRidged(),

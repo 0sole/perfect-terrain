@@ -1,24 +1,26 @@
 package com.perfectterrain.client;
 
 import com.mojang.blaze3d.shaders.FogShape;
+import com.perfectterrain.PerfectTerrainMod;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.world.level.material.FogType;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Lightweight client-side horizon fog enhancement:
- * blends distant chunk borders gently and automatically yields to Distant Horizons if installed.
+ * Client-only entrypoint (loaded strictly on Dist.CLIENT so Dedicated Servers never touch client classes).
+ * Provides lightweight spherical horizon fog that automatically yields to Distant Horizons if installed.
  */
+@Mod(value = PerfectTerrainMod.MOD_ID, dist = Dist.CLIENT)
 public final class PerfectTerrainClient {
 
     private static Boolean distantHorizonsLoaded = null;
 
-    private PerfectTerrainClient() {}
-
-    public static void init(IEventBus modBus) {
+    public PerfectTerrainClient(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(PerfectTerrainClient::onRenderFog);
     }
 

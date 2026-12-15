@@ -1,16 +1,23 @@
 package com.perfectterrain.mixin;
 
+import com.perfectterrain.world.OverworldFluidPicker;
 import com.perfectterrain.world.TerrainWorldState;
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Aquifer;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.RandomState;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(NoiseBasedChunkGenerator.class)
@@ -32,10 +39,20 @@ public abstract class NoiseBasedChunkGeneratorMixin {
             NoiseGeneratorSettings settings,
             CallbackInfoReturnable<Aquifer.FluidPicker> cir) {
         if (TerrainWorldState.isActive() && settings.defaultBlock().is(Blocks.STONE)) {
-            int seaLevel = TerrainWorldState.getActiveConfig().seaLevel;
-            Aquifer.FluidStatus lava = new Aquifer.FluidStatus(-54, Blocks.LAVA.defaultBlockState());
-            Aquifer.FluidStatus water = new Aquifer.FluidStatus(seaLevel, settings.defaultFluid());
-            cir.setReturnValue((x, y, z) -> y < Math.min(-54, seaLevel) ? lava : water);
+            cir.setReturnValue(new OverworldFluidPicker(
+                    TerrainWorldState.getActiveSeed(),
+                    TerrainWorldState.getActiveConfig(),
+                    settings.defaultFluid()));
+        }
+    }
+
+    @Inject(method = "applyCarvers", at = @At("HEAD"), cancellable = true)
+    private void perfectterrain$skipLegacyCarvers(
+            WorldGenRegion level, long seed, RandomState random, BiomeManager biomeManager,
+            StructureManager structureManager, ChunkAccess chunk,
+            CallbackInfo ci) {
+        if (TerrainWorldState.isActive() && this.settings.value().defaultBlock().is(Blocks.STONE)) {
+            ci.cancel();
         }
     }
 }

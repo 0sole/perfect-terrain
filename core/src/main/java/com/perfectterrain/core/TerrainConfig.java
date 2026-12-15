@@ -117,6 +117,9 @@ public final class TerrainConfig {
         this.terrainScale = 1.0;
         this.cliffSteepness = 0.40;
         this.terrainChaos = 0.25;
+        this.customSpawnEnabled = false;
+        this.customSpawnX = 0;
+        this.customSpawnZ = 0;
 
         switch (p) {
             case BALANCED -> {

@@ -4,6 +4,7 @@ import com.perfectterrain.core.TerrainConfig;
 import com.perfectterrain.core.TerrainSimulator;
 import com.perfectterrain.world.TerrainWorldState;
 import net.minecraft.core.Holder;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
@@ -15,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 @Mixin(MultiNoiseBiomeSource.class)
@@ -47,6 +49,13 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
         return overworld;
     }
 
+    @Unique
+    private static boolean perfectterrain$isUndergroundBiome(String id) {
+        return "minecraft:deep_dark".equals(id)
+                || "minecraft:lush_caves".equals(id)
+                || "minecraft:dripstone_caves".equals(id);
+    }
+
     @Inject(
             method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;",
             at = @At("RETURN"),
@@ -61,18 +70,38 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
         TerrainConfig cfg = TerrainWorldState.getActiveConfig();
         long seed = TerrainWorldState.getActiveSeed();
         int blockX = quartX * 4;
+        int blockY = quartY * 4;
         int blockZ = quartZ * 4;
 
-        TerrainSimulator.ColumnSample col = TerrainSimulator.sampleColumn(seed, cfg, blockX, blockZ);
+        TerrainSimulator.ColumnSample col = TerrainSimulator.sampleColumnCached(seed, cfg, blockX, blockZ);
         Map<String, Holder<Biome>> map = this.perfectterrain$biomeMap;
         if (map == null || map.isEmpty()) return;
 
         Holder<Biome> vanillaResult = cir.getReturnValue();
         String vanillaId = vanillaResult.unwrapKey().map(k -> k.identifier().toString()).orElse("");
-        boolean isModdedBiome = !vanillaId.isEmpty() && !vanillaId.startsWith("minecraft:");
 
+        if (blockY < col.surfaceY() - 10 && perfectterrain$isUndergroundBiome(vanillaId)) {
+            boolean deepDarkValid = !"minecraft:deep_dark".equals(vanillaId)
+                    || (blockY < 0 && (col.isMountain() || cfg.caveWorldMode));
+            if (deepDarkValid && cfg.isBiomeAllowed(vanillaId)) {
+                return;
+            }
+        }
+
+        boolean isModdedBiome = !vanillaId.isEmpty() && !vanillaId.startsWith("minecraft:");
         if (isModdedBiome && !col.isOcean() && !col.isRiver() && cfg.isBiomeAllowed(vanillaId)) {
-            return;
+            boolean hasWaterTag = vanillaResult.is(BiomeTags.IS_OCEAN)
+                    || vanillaResult.is(BiomeTags.IS_DEEP_OCEAN)
+                    || vanillaResult.is(BiomeTags.IS_BEACH)
+                    || vanillaResult.is(BiomeTags.IS_RIVER);
+            String lower = vanillaId.toLowerCase(Locale.ROOT);
+            boolean waterOrCaveName = lower.contains("ocean") || lower.contains("beach")
+                    || lower.contains("shore") || lower.contains("river") || lower.contains("reef")
+                    || lower.contains("kelp") || lower.contains("cave") || lower.contains("cavern")
+                    || lower.contains("abyss") || lower.contains("deep_dark");
+            if (!hasWaterTag && !waterOrCaveName) {
+                return;
+            }
         }
 
         Holder<Biome> desired = map.get(col.biomeId());
@@ -83,7 +112,7 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 
         if (!vanillaId.isEmpty() && !cfg.isBiomeAllowed(vanillaId)) {
             for (Map.Entry<String, Holder<Biome>> e : map.entrySet()) {
-                if (cfg.isBiomeAllowed(e.getKey())) {
+                if (cfg.isBiomeAllowed(e.getKey()) && !perfectterrain$isUndergroundBiome(e.getKey())) {
                     cir.setReturnValue(e.getValue());
                     return;
                 }

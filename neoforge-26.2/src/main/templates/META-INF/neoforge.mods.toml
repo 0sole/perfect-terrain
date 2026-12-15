@@ -1,11 +1,14 @@
 license="${mod_license}"
+issueTrackerURL="https://github.com/0sole/perfect-terrain/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+displayURL="https://github.com/0sole/perfect-terrain"
+authors="0sole"
 description='''
-Sculpt your ideal Minecraft world right inside the Create New World screen with live top-down, side cross-section, and underground ore previews.
+Pure-code Minecraft Overworld sculpting studio inside the Create New World screen. Features live 640x400 HD Top-Down, 1:1 Side Section, Underground Ores, and 360° 3D Diorama previews, draggable true-scale Steve, custom spawn pin, biome filtering (with modded biome support), presets, share codes, and Absurd Mode.
 '''
 
 [[mixins]]
@@ -14,7 +17,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[${neo_version},)"
+    versionRange="${neo_version_range}"
     ordering="NONE"
     side="BOTH"
 

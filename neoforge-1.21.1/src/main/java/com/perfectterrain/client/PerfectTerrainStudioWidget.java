@@ -1327,10 +1327,14 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
     private void drawSideRulerTicks(GuiGraphics g, Font font, double minY, double maxY) {
         int step = (maxY - minY) <= 70 ? 16 : ((maxY - minY) <= 160 ? 32 : 64);
         int first = (int) (Math.ceil(minY / step) * step);
+        boolean showSea = (config.seaLevel >= minY + 4 && config.seaLevel <= maxY - 4);
+        // Prevent "Y=64" from overlapping "Sea 63" on the ruler!
+        int seaClearance = Math.max(6, (int) Math.round((maxY - minY) * 0.095));
         for (int y = first; y <= maxY; y += step) {
+            if (showSea && Math.abs(y - config.seaLevel) <= seaClearance) continue;
             drawYTick(g, font, "Y=" + y, minY, maxY, y, y == 0 ? 0xFFFFFFFF : 0xFFD0D8E0);
         }
-        if (config.seaLevel >= minY + 4 && config.seaLevel <= maxY - 4) {
+        if (showSea) {
             drawYTick(g, font, Component.translatable("perfectterrain.ruler.sea", config.seaLevel).getString(),
                     minY, maxY, config.seaLevel, 0xFF7CE8FF);
         }
@@ -1960,8 +1964,17 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
 
     public void cleanup() {
         worker.shutdownNow();
-        if (draftTexture != null) { draftTexture.close(); draftTexture = null; }
-        if (hdTexture != null) { hdTexture.close(); hdTexture = null; }
+        var texMgr = Minecraft.getInstance().getTextureManager();
+        if (draftTexture != null) {
+            texMgr.release(DRAFT_TEX_ID);
+            draftTexture.close();
+            draftTexture = null;
+        }
+        if (hdTexture != null) {
+            texMgr.release(HD_TEX_ID);
+            hdTexture.close();
+            hdTexture = null;
+        }
     }
 
     private interface HasTooltip {
