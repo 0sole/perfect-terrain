@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.HashMap;
 import java.util.Map;
 
-@Mixin(MultiNoiseBiomeSource.class)
+@Mixin(value = MultiNoiseBiomeSource.class, priority = 2000)
 public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 
     @Unique
@@ -99,7 +99,13 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
             boolean hasWaterTag = vanillaResult.is(BiomeTags.IS_OCEAN)
                     || vanillaResult.is(BiomeTags.IS_DEEP_OCEAN)
                     || vanillaResult.is(BiomeTags.IS_BEACH)
-                    || vanillaResult.is(BiomeTags.IS_RIVER);
+                    || vanillaResult.is(BiomeTags.IS_RIVER)
+                    || vanillaResult.is(BiomeTags.HAS_SHIPWRECK)
+                    || vanillaResult.is(BiomeTags.HAS_SHIPWRECK_BEACHED)
+                    || vanillaResult.is(BiomeTags.HAS_OCEAN_RUIN_WARM)
+                    || vanillaResult.is(BiomeTags.HAS_OCEAN_RUIN_COLD)
+                    || vanillaResult.is(BiomeTags.HAS_OCEAN_MONUMENT)
+                    || vanillaResult.is(BiomeTags.HAS_BURIED_TREASURE);
             String lower = vanillaId.toLowerCase(java.util.Locale.ROOT);
             boolean waterOrCaveName = lower.contains("ocean") || lower.contains("beach")
                     || lower.contains("shore") || lower.contains("river") || lower.contains("reef")

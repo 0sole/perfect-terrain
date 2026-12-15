@@ -42,7 +42,7 @@ neoForge {
     runs {
         client {
             client()
-            jvmArgument '-Xmx4G'
+            jvmArgument '-Xmx6G'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
@@ -70,8 +70,10 @@ configurations {
 }
 
 dependencies {
-    // Dev-client performance, map, zoom & biome testing mods (loaded in runClient only, never bundled into our mod JAR)
+    // Dev-client performance, LOD horizon, shaders, map, zoom & biome testing mods (loaded in runClient only, never bundled into our mod JAR)
     localRuntime "maven.modrinth:sodium:mc1.21.1-0.8.15-neoforge"
+    localRuntime "maven.modrinth:iris:KduFYu4t"
+    localRuntime "maven.modrinth:distanthorizons:BoqqUsRP"
     localRuntime "maven.modrinth:lithium:mc1.21.1-0.15.4-neoforge"
     localRuntime "maven.modrinth:ferrite-core:7.0.3-neoforge"
     localRuntime "maven.modrinth:xaeros-minimap:irjR7dHk"
