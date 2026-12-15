@@ -164,10 +164,13 @@
     "perfectterrain.hover.spawn_custom":  "Doğuş (%s, %s) [Özel]",
     "perfectterrain.toggle.custom_spawn_on":  "Özel Doğuş: AÇIK (Harita Pini)",
     "perfectterrain.hover.spawn_auto":  "Doğuş (%s, %s) [Sürükleyip seç]",
-    "perfectterrain.search.preset_name":  "İsim veya PT3: kodu...",
+    "perfectterrain.search.preset_name":  "Ayar adı...",
     "perfectterrain.tip.paste_code":  "Panodaki (veya yukarıdaki kutudaki) PT3: kodunu tek tıkla dünyaya uygular.",
-    "perfectterrain.tip.copy_code":  "Mevcut arazi ve biyom ayarlarını PT3: kodu olarak panoya kopyalar.",
+    "perfectterrain.tip.copy_code":  "Mevcut ayarları PT3: kodu olarak panoya kopyalar ve kutuda gösterir.",
     "perfectterrain.button.copy_code":  "Kopyala",
     "perfectterrain.tip.reset_all":  "Tüm arazi ayarlarını, biyomları ve kamerayı varsayılana sıfırlar.",
-    "perfectterrain.preset.share_header":  "PAYLAŞIM KODU (PT3)"
+    "perfectterrain.preset.share_header":  "PAYLAŞIM KODU (PT3)",
+    "perfectterrain.button.apply_code":  "Kodu Uygula",
+    "perfectterrain.code.placeholder":  "PT3:... kodu yapıştır \u0026 Enter",
+    "perfectterrain.tip.apply_code":  "Kutudaki (veya boşsa panodaki) PT3: dünya kodunu uygular. Direkt Enter\u0027a da basabilirsin!"
 }

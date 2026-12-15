@@ -164,10 +164,13 @@
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Perso]",
     "perfectterrain.toggle.custom_spawn_on":  "Spawn Perso : OUI (Pin)",
     "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Glisser]",
-    "perfectterrain.search.preset_name":  "Nom ou code PT3:...",
+    "perfectterrain.search.preset_name":  "Nom du préréglage...",
     "perfectterrain.tip.paste_code":  "Applique un code PT3: depuis le presse-papiers (ou le champ ci-dessus).",
-    "perfectterrain.tip.copy_code":  "Copie vos réglages actuels en code PT3: dans le presse-papiers.",
+    "perfectterrain.tip.copy_code":  "Copie vos paramètres actuels en code PT3: dans le presse-papiers et l\u0027affiche.",
     "perfectterrain.button.copy_code":  "Copier",
     "perfectterrain.tip.reset_all":  "Réinitialise tous les réglages, biomes et la caméra.",
-    "perfectterrain.preset.share_header":  "CODE DE PARTAGE (PT3)"
+    "perfectterrain.preset.share_header":  "CODE DE PARTAGE (PT3)",
+    "perfectterrain.button.apply_code":  "Appliquer",
+    "perfectterrain.code.placeholder":  "Coller code PT3:... et Entrée",
+    "perfectterrain.tip.apply_code":  "Applique le code PT3: du champ (ou du presse-papiers). Appuyez simplement sur Entrée !"
 }

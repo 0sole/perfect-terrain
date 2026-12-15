@@ -114,9 +114,11 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
     private boolean draggingScrollbar = false;
 
     private EditBox topInputBox;
+    private EditBox shareCodeBox;
     private String settingsSearch = "";
     private String biomesSearch = "";
     private String presetNameInput = "";
+    private String shareCodeInput = "";
     private List<PresetLibrary.SavedPreset> savedPresets = new ArrayList<>();
 
     private int leftX, leftY, leftW, leftH;
@@ -372,11 +374,62 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
         requestLiveRender();
     }
 
+    private void applyShareCodeFromInputOrClipboard() {
+        String raw = shareCodeInput.trim();
+        TerrainConfig parsed = TerrainConfig.fromShareCode(raw);
+        if (parsed == null) {
+            String clip = Minecraft.getInstance().keyboardHandler.getClipboard();
+            parsed = TerrainConfig.fromShareCode(clip);
+            if (parsed != null && clip != null) {
+                shareCodeInput = clip.trim();
+                if (shareCodeBox != null) {
+                    shareCodeBox.setValue(shareCodeInput);
+                }
+            }
+        }
+        if (parsed != null) {
+            config.copyFrom(parsed);
+            showStatus(Component.translatable("perfectterrain.status.pasted").getString());
+            recenterSideYOnTerrain();
+            rebuildScrollableOnly();
+            requestLiveRender();
+        } else {
+            showStatus(Component.translatable("perfectterrain.status.invalid_code").getString());
+        }
+    }
+
+    private void saveCurrentPresetFromInput() {
+        String text = presetNameInput.trim();
+        if (text.isEmpty()) {
+            showStatus(Component.translatable("perfectterrain.status.enter_name").getString());
+            return;
+        }
+        TerrainConfig fromBox = TerrainConfig.fromShareCode(text);
+        if (fromBox != null) {
+            config.copyFrom(fromBox);
+            presetNameInput = "";
+            shareCodeInput = text;
+            showStatus(Component.translatable("perfectterrain.status.pasted").getString());
+            recenterSideYOnTerrain();
+            rebuildWidgets();
+            requestLiveRender();
+            return;
+        }
+        if (PresetLibrary.save(getConfigDir(), text, config)) {
+            presetNameInput = "";
+            reloadSavedPresets();
+            showStatus(Component.translatable("perfectterrain.status.saved", text).getString());
+            rebuildWidgets();
+        }
+    }
+
     private void rebuildWidgets() {
-        boolean wasInputFocused = (topInputBox != null && topInputBox.isFocused());
+        boolean wasTopFocused = (topInputBox != null && topInputBox.isFocused());
+        boolean wasCodeFocused = (shareCodeBox != null && shareCodeBox.isFocused());
         fixedWidgets.clear();
         scrollableWidgets.clear();
         sectionLabels.clear();
+        shareCodeBox = null;
 
         Font font = Minecraft.getInstance().font;
         int tabGap = 2;
@@ -409,40 +462,52 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
 
         int inputY = leftY + 24;
         if (leftMode == LeftMode.PRESETS) {
+            // Dedicated pinned World Share Code (PT3:) bar — paste a code and press Enter (or click Apply)!
+            shareCodeBox = new EditBox(font, ltX, inputY, leftInnerW, 17,
+                    Component.translatable("perfectterrain.code.placeholder"));
+            shareCodeBox.setHint(Component.translatable("perfectterrain.code.placeholder"));
+            shareCodeBox.setMaxLength(512);
+            shareCodeBox.setValue(shareCodeInput);
+            shareCodeBox.setResponder(s -> shareCodeInput = s);
+            fixedWidgets.add(shareCodeBox);
+
+            int btnY = inputY + 19;
+            int halfW = (leftInnerW - 3) / 2;
+            fixedWidgets.add(new AccentButton(ltX, btnY, halfW, 15,
+                    Component.translatable("perfectterrain.button.apply_code"), 0xFF88FF99,
+                    Component.translatable("perfectterrain.tip.apply_code"),
+                    this::applyShareCodeFromInputOrClipboard));
+
+            fixedWidgets.add(new AccentButton(ltX + halfW + 3, btnY, leftInnerW - halfW - 3, 15,
+                    Component.translatable("perfectterrain.button.copy_code"), 0xFF9BE8FF,
+                    Component.translatable("perfectterrain.tip.copy_code"), () -> {
+                String code = config.toShareCode();
+                Minecraft.getInstance().keyboardHandler.setClipboard(code);
+                shareCodeInput = code;
+                if (shareCodeBox != null) {
+                    shareCodeBox.setValue(code);
+                    shareCodeBox.moveCursorToStart(false);
+                }
+                showStatus(Component.translatable("perfectterrain.status.copied").getString());
+            }));
+
+            int saveY = btnY + 18;
             int saveBtnW = 46;
-            topInputBox = new EditBox(font, ltX, inputY, leftInnerW - saveBtnW - 3, 18,
+            topInputBox = new EditBox(font, ltX, saveY, leftInnerW - saveBtnW - 3, 17,
                     Component.translatable("perfectterrain.search.preset_name"));
             topInputBox.setHint(Component.translatable("perfectterrain.search.preset_name"));
-            topInputBox.setMaxLength(220);
+            topInputBox.setMaxLength(48);
             topInputBox.setValue(presetNameInput);
             topInputBox.setResponder(s -> presetNameInput = s);
             fixedWidgets.add(topInputBox);
 
-            fixedWidgets.add(Button.builder(Component.translatable("perfectterrain.button.save"), b -> {
-                String text = presetNameInput.trim();
-                if (text.isEmpty()) {
-                    showStatus(Component.translatable("perfectterrain.status.enter_name").getString());
-                    return;
-                }
-                // Smart detect: if user pasted a PT1/PT2/PT3 share code into the box and clicked Save, apply it!
-                TerrainConfig fromBox = TerrainConfig.fromShareCode(text);
-                if (fromBox != null) {
-                    config.copyFrom(fromBox);
-                    presetNameInput = "";
-                    showStatus(Component.translatable("perfectterrain.status.pasted").getString());
-                    recenterSideYOnTerrain();
-                    rebuildWidgets();
-                    requestLiveRender();
-                    return;
-                }
-                if (PresetLibrary.save(getConfigDir(), text, config)) {
-                    presetNameInput = "";
-                    reloadSavedPresets();
-                    showStatus(Component.translatable("perfectterrain.status.saved", text).getString());
-                    rebuildWidgets();
-                }
-            }).bounds(ltX + leftInnerW - saveBtnW, inputY, saveBtnW, 18).build());
+            fixedWidgets.add(Button.builder(Component.translatable("perfectterrain.button.save"),
+                    b -> saveCurrentPresetFromInput())
+                    .bounds(ltX + leftInnerW - saveBtnW, saveY, saveBtnW, 17).build());
+
+            this.leftListTop = saveY + 21;
         } else {
+            this.leftListTop = this.leftY + 48;
             String hintKey = leftMode == LeftMode.SETTINGS
                     ? "perfectterrain.search.settings"
                     : "perfectterrain.search.biomes";
@@ -463,7 +528,10 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
             });
             fixedWidgets.add(topInputBox);
         }
-        if (wasInputFocused && topInputBox != null) {
+        if (wasCodeFocused && shareCodeBox != null) {
+            shareCodeBox.setFocused(true);
+            focusedChild = shareCodeBox;
+        } else if (wasTopFocused && topInputBox != null) {
             topInputBox.setFocused(true);
             focusedChild = topInputBox;
         }
@@ -848,41 +916,7 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
             }
 
         } else {
-            curY = addSectionHeader(curY, "perfectterrain.preset.share_header", ACCENT_WATER);
-            int thirdW = (itemW - 6) / 3;
-            scrollableWidgets.add(new AccentButton(itemX, curY, thirdW, rowH,
-                    Component.translatable("perfectterrain.button.copy_code"), 0xFF9BE8FF,
-                    Component.translatable("perfectterrain.tip.copy_code"), () -> {
-                Minecraft.getInstance().keyboardHandler.setClipboard(config.toShareCode());
-                showStatus(Component.translatable("perfectterrain.status.copied").getString());
-            }));
-
-            scrollableWidgets.add(new AccentButton(itemX + thirdW + 3, curY, thirdW, rowH,
-                    Component.translatable("perfectterrain.button.paste_code"), 0xFF88FF99,
-                    Component.translatable("perfectterrain.tip.paste_code"), () -> {
-                // Accept PT3 code from either the text box above OR directly from system clipboard!
-                TerrainConfig parsed = TerrainConfig.fromShareCode(presetNameInput.trim());
-                boolean usedBox = (parsed != null);
-                if (parsed == null) {
-                    String clip = Minecraft.getInstance().keyboardHandler.getClipboard();
-                    parsed = TerrainConfig.fromShareCode(clip);
-                }
-                if (parsed != null) {
-                    config.copyFrom(parsed);
-                    if (usedBox) {
-                        presetNameInput = "";
-                        if (topInputBox != null) topInputBox.setValue("");
-                    }
-                    showStatus(Component.translatable("perfectterrain.status.pasted").getString());
-                    recenterSideYOnTerrain();
-                    rebuildScrollableOnly();
-                    requestLiveRender();
-                } else {
-                    showStatus(Component.translatable("perfectterrain.status.invalid_code").getString());
-                }
-            }));
-
-            scrollableWidgets.add(new AccentButton(itemX + (thirdW + 3) * 2, curY, itemW - (thirdW + 3) * 2, rowH,
+            scrollableWidgets.add(new AccentButton(itemX, curY, itemW, rowH,
                     Component.translatable("perfectterrain.button.reset"), 0xFFFFB088,
                     Component.translatable("perfectterrain.tip.reset_all"), () -> {
                 config.excludedBiomes.clear();
@@ -891,11 +925,13 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
                 topDownSpanX = 640.0; sideSpanX = 144.0; oresSpanX = 112.0; view3DSpan = 128.0;
                 cameraYaw = 0.68; cameraPitch = 0.52;
                 playerFracX = 0.50; playerFracZ = 0.50; playerFreeY = false;
+                shareCodeInput = "";
+                if (shareCodeBox != null) shareCodeBox.setValue("");
                 recenterSideYOnTerrain();
                 rebuildScrollableOnly();
                 requestLiveRender();
             }));
-            curY += rowH + 8;
+            curY += rowH + 6;
 
             curY = addSectionHeader(curY, "perfectterrain.preset.saved_header", ACCENT_UNDERGROUND);
             if (savedPresets.isEmpty()) {
@@ -1729,12 +1765,16 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
         if (topInputBox != null && !topInputBox.isMouseOver(mouseX, mouseY)) {
             topInputBox.setFocused(false);
         }
+        if (shareCodeBox != null && !shareCodeBox.isMouseOver(mouseX, mouseY)) {
+            shareCodeBox.setFocused(false);
+        }
 
         for (int i = fixedWidgets.size() - 1; i >= 0; i--) {
             AbstractWidget w = fixedWidgets.get(i);
             if (w.mouseClicked(mouseX, mouseY, button)) {
                 focusedChild = w;
                 if (w == topInputBox) topInputBox.setFocused(true);
+                if (w == shareCodeBox) shareCodeBox.setFocused(true);
                 this.setFocused(true);
                 return true;
             }
@@ -1917,7 +1957,7 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
         draggingPreview = false;
         panning3D = false;
         draggingPlayer = false;
-        if (focusedChild != null && focusedChild != topInputBox) {
+        if (focusedChild != null && focusedChild != topInputBox && focusedChild != shareCodeBox) {
             int scrollOffset = scrollableWidgets.contains(focusedChild) ? (int) Math.round(leftScroll) : 0;
             int origY = focusedChild.getY();
             focusedChild.setY(origY - scrollOffset);
@@ -1945,7 +1985,18 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (shareCodeBox != null && shareCodeBox.isFocused()) {
+            if (keyCode == 257 || keyCode == 335) { // Enter / Numpad Enter
+                applyShareCodeFromInputOrClipboard();
+                return true;
+            }
+            return shareCodeBox.keyPressed(keyCode, scanCode, modifiers);
+        }
         if (topInputBox != null && topInputBox.isFocused()) {
+            if (leftMode == LeftMode.PRESETS && (keyCode == 257 || keyCode == 335)) {
+                saveCurrentPresetFromInput();
+                return true;
+            }
             return topInputBox.keyPressed(keyCode, scanCode, modifiers);
         }
         // Easy keyboard navigation in 3D / Map views (Arrow keys or WASD when search box isn't focused!)
@@ -1973,6 +2024,9 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
 
     @Override
     public boolean charTyped(char codePoint, int modifiers) {
+        if (shareCodeBox != null && shareCodeBox.isFocused()) {
+            return shareCodeBox.charTyped(codePoint, modifiers);
+        }
         if (topInputBox != null && topInputBox.isFocused()) {
             return topInputBox.charTyped(codePoint, modifiers);
         }

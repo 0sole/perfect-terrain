@@ -164,10 +164,13 @@
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Fijo]",
     "perfectterrain.toggle.custom_spawn_on":  "Spawn Personalizado: SÍ",
     "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Arrastra]",
-    "perfectterrain.search.preset_name":  "Nombre o código PT3:...",
+    "perfectterrain.search.preset_name":  "Nombre del ajuste...",
     "perfectterrain.tip.paste_code":  "Aplica un código PT3: desde el portapapeles (o desde la caja superior).",
-    "perfectterrain.tip.copy_code":  "Copia tus ajustes actuales como un código PT3: al portapapeles.",
+    "perfectterrain.tip.copy_code":  "Copia tus ajustes actuales como código PT3: al portapapeles y lo muestra en el cuadro.",
     "perfectterrain.button.copy_code":  "Copiar",
     "perfectterrain.tip.reset_all":  "Restablece todos los ajustes, biomas y cámara a los valores predeterminados.",
-    "perfectterrain.preset.share_header":  "CÓDIGO (PT3)"
+    "perfectterrain.preset.share_header":  "CÓDIGO (PT3)",
+    "perfectterrain.button.apply_code":  "Aplicar Código",
+    "perfectterrain.code.placeholder":  "Pega código PT3:... y Enter",
+    "perfectterrain.tip.apply_code":  "Aplica el código PT3: del cuadro (o del portapapeles). ¡También puedes presionar Enter!"
 }

@@ -164,10 +164,13 @@
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Fixo]",
     "perfectterrain.toggle.custom_spawn_on":  "Spawn Personalizado: SIM",
     "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Arraste]",
-    "perfectterrain.search.preset_name":  "Nome ou código PT3:...",
+    "perfectterrain.search.preset_name":  "Nome da predefinição...",
     "perfectterrain.tip.paste_code":  "Aplica um código PT3: da área de transferência (ou da caixa acima).",
-    "perfectterrain.tip.copy_code":  "Copia as definições atuais como um código PT3: para a área de transferência.",
+    "perfectterrain.tip.copy_code":  "Copia as definições atuais como código PT3: e mostra-o na caixa.",
     "perfectterrain.button.copy_code":  "Copiar",
     "perfectterrain.tip.reset_all":  "Repõe todas as definições, biomas e câmara para o padrão.",
-    "perfectterrain.preset.share_header":  "CÓDIGO (PT3)"
+    "perfectterrain.preset.share_header":  "CÓDIGO (PT3)",
+    "perfectterrain.button.apply_code":  "Aplicar Código",
+    "perfectterrain.code.placeholder":  "Cole o código PT3:... e Enter",
+    "perfectterrain.tip.apply_code":  "Aplica o código PT3: da caixa (ou da área de transferência). Também pode premir Enter!"
 }

@@ -164,10 +164,13 @@
     "perfectterrain.hover.spawn_custom":  "出生点 (%s, %s) [自定义]",
     "perfectterrain.toggle.custom_spawn_on":  "自定义出生点: 开",
     "perfectterrain.hover.spawn_auto":  "出生点 (%s, %s) [拖动设置]",
-    "perfectterrain.search.preset_name":  "名称或 PT3: 代码...",
+    "perfectterrain.search.preset_name":  "预设名称...",
     "perfectterrain.tip.paste_code":  "从剪贴板（或上方输入框）一键应用 PT3: 分享代码。",
-    "perfectterrain.tip.copy_code":  "将当前地形与群系设置复制为 PT3: 分享代码。",
+    "perfectterrain.tip.copy_code":  "将当前地形和群系设置复制为 PT3: 代码并显示在输入框中。",
     "perfectterrain.button.copy_code":  "复制",
     "perfectterrain.tip.reset_all":  "将所有地形滑块、群系和视角重置为默认。",
-    "perfectterrain.preset.share_header":  "分享代码 (PT3)"
+    "perfectterrain.preset.share_header":  "分享代码 (PT3)",
+    "perfectterrain.button.apply_code":  "应用代码",
+    "perfectterrain.code.placeholder":  "粘贴 PT3:... 代码并按 Enter",
+    "perfectterrain.tip.apply_code":  "应用输入框中（或剪贴板中）的 PT3: 世界代码，也可以直接按 Enter 键！"
 }

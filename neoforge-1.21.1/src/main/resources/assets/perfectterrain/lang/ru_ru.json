@@ -164,10 +164,13 @@
     "perfectterrain.hover.spawn_custom":  "Спавн (%s, %s) [Свой]",
     "perfectterrain.toggle.custom_spawn_on":  "Свой спавн: ВКЛ (Метка)",
     "perfectterrain.hover.spawn_auto":  "Спавн (%s, %s) [Перетащи]",
-    "perfectterrain.search.preset_name":  "Имя или код PT3:...",
+    "perfectterrain.search.preset_name":  "Имя пресета...",
     "perfectterrain.tip.paste_code":  "Применяет код PT3: из буфера обмена (или из поля ввода выше).",
-    "perfectterrain.tip.copy_code":  "Копирует текущие настройки мира как код PT3: в буфер обмена.",
+    "perfectterrain.tip.copy_code":  "Копирует текущие настройки как код PT3: в буфер обмена и показывает в поле.",
     "perfectterrain.button.copy_code":  "Копир.",
     "perfectterrain.tip.reset_all":  "Сбрасывает все ползунки, биомы и камеру к стандартным настройкам.",
-    "perfectterrain.preset.share_header":  "КОД НАСТРОЕК (PT3)"
+    "perfectterrain.preset.share_header":  "КОД НАСТРОЕК (PT3)",
+    "perfectterrain.button.apply_code":  "Применить",
+    "perfectterrain.code.placeholder":  "Вставьте код PT3:... и Enter",
+    "perfectterrain.tip.apply_code":  "Применяет код мира PT3: из поля (или из буфера обмена). Можно просто нажать Enter!"
 }

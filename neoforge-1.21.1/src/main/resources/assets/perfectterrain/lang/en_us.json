@@ -164,10 +164,13 @@
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Custom]",
     "perfectterrain.toggle.custom_spawn_on":  "Custom Spawn: ON (Map Pin)",
     "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Drag to set]",
-    "perfectterrain.search.preset_name":  "Name or PT3: code...",
+    "perfectterrain.search.preset_name":  "Preset name...",
     "perfectterrain.tip.paste_code":  "Applies a PT3: share code directly from your clipboard (or from the text box above).",
-    "perfectterrain.tip.copy_code":  "Copies your current terrain \u0026 biome settings as a PT3: share code to your clipboard.",
+    "perfectterrain.tip.copy_code":  "Copies your current settings as a PT3: code to clipboard and shows it in the box.",
     "perfectterrain.button.copy_code":  "Copy",
     "perfectterrain.tip.reset_all":  "Resets all terrain sliders, biomes, and camera back to Balanced defaults.",
-    "perfectterrain.preset.share_header":  "SHARE CODE (PT3)"
+    "perfectterrain.preset.share_header":  "SHARE CODE (PT3)",
+    "perfectterrain.button.apply_code":  "Apply Code",
+    "perfectterrain.code.placeholder":  "Paste PT3:... code \u0026 Enter",
+    "perfectterrain.tip.apply_code":  "Applies the PT3: world code in the box (or clipboard if empty). You can also press Enter!"
 }

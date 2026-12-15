@@ -164,10 +164,13 @@
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Fix]",
     "perfectterrain.toggle.custom_spawn_on":  "Eigener Spawn: AN (Pin)",
     "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Ziehen]",
-    "perfectterrain.search.preset_name":  "Name oder PT3:-Code...",
+    "perfectterrain.search.preset_name":  "Vorlagenname...",
     "perfectterrain.tip.paste_code":  "Wendet einen PT3:-Code aus der Zwischenablage (oder dem Feld oben) an.",
-    "perfectterrain.tip.copy_code":  "Kopiert deine aktuellen Einstellungen als PT3:-Code in die Zwischenablage.",
+    "perfectterrain.tip.copy_code":  "Kopiert die aktuellen Einstellungen als PT3:-Code und zeigt ihn im Feld an.",
     "perfectterrain.button.copy_code":  "Kopieren",
     "perfectterrain.tip.reset_all":  "Setzt alle Einstellungen, Biome und die Kamera zurück.",
-    "perfectterrain.preset.share_header":  "TEILEN-CODE (PT3)"
+    "perfectterrain.preset.share_header":  "TEILEN-CODE (PT3)",
+    "perfectterrain.button.apply_code":  "Anwenden",
+    "perfectterrain.code.placeholder":  "PT3:-Code einfügen \u0026 Enter",
+    "perfectterrain.tip.apply_code":  "Wendet den PT3:-Weltcode aus dem Feld (oder der Zwischenablage) an. Einfach Enter drücken!"
 }

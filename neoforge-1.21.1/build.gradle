@@ -43,6 +43,8 @@ neoForge {
         client {
             client()
             jvmArgument '-Xmx6G'
+            jvmArgument '-XX:+UseZGC'
+            jvmArgument '-XX:+ZGenerational'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
