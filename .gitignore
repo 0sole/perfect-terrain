@@ -1,0 +1,31 @@
+# Gradle & Build outputs
+.gradle/
+**/build/
+**/out/
+dist/
+
+# Minecraft Dev Run directories (saves, logs, crash-reports, mods, screenshots)
+**/run/
+**/logs/
+**/crash-reports/
+**/saves/
+
+# IDE & Editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+eclipse/
+bin/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp

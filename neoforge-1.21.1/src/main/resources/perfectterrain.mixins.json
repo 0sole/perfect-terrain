@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.perfectterrain.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RandomStateMixin",
+    "NoiseBasedChunkGeneratorMixin",
+    "AquiferMixin",
+    "MultiNoiseBiomeSourceMixin",
+    "OreFeatureMixin",
+    "MinecraftServerMixin"
+  ],
+  "client": [
+    "CreateWorldScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
