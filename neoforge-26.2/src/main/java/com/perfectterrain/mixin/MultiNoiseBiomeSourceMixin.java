@@ -100,7 +100,30 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
                     || lower.contains("kelp") || lower.contains("cave") || lower.contains("cavern")
                     || lower.contains("abyss") || lower.contains("deep_dark");
             if (!hasWaterTag && !waterOrCaveName) {
-                return;
+                float modTemp = vanillaResult.value().getBaseTemperature();
+                String targetId = col.biomeId();
+                boolean wantSnow = col.temp() < -0.25 || targetId.contains("snow") || targetId.contains("frozen")
+                        || targetId.contains("ice") || targetId.contains("jagged");
+                boolean wantHot = col.temp() > 0.55 || "minecraft:desert".equals(targetId)
+                        || "minecraft:badlands".equals(targetId) || "minecraft:savanna".equals(targetId);
+                boolean wantMountain = col.isMountain() || col.surfaceY() > col.seaLevel() + 45;
+
+                boolean climateMatches;
+                if (wantSnow) {
+                    climateMatches = (modTemp <= 0.15f);
+                } else if (wantHot) {
+                    climateMatches = (modTemp >= 0.85f);
+                } else {
+                    climateMatches = (modTemp > 0.10f && modTemp < 1.15f);
+                }
+
+                boolean elevMatches = !wantMountain
+                        || vanillaResult.is(BiomeTags.IS_MOUNTAIN)
+                        || (wantSnow && modTemp <= 0.05f);
+
+                if (climateMatches && elevMatches) {
+                    return;
+                }
             }
         }
 

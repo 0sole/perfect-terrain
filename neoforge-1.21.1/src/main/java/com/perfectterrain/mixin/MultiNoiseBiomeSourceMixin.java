@@ -89,8 +89,11 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
             }
         }
 
-        // Keep modded LAND biomes on dry land — NEVER let modded ocean/beach/river/cave biomes
-        // leak onto dry hills or mountains (prevents Shipwrecks & Ocean Ruins spawning on mountains!)
+        // Keep modded LAND biomes ONLY when they match our terrain elevation & climate temperature!
+        // Prevents:
+        //  - Modded ocean/beach biomes spawning Shipwrecks & Ocean Ruins on mountains
+        //  - Warm modded forests (e.g. BoP Lavender/Jacaranda) overwriting snowy Jagged/Frozen Peaks!
+        //  - Cold modded biomes overwriting hot deserts/badlands!
         boolean isModdedBiome = !vanillaId.isEmpty() && !vanillaId.startsWith("minecraft:");
         if (isModdedBiome && !col.isOcean() && !col.isRiver() && cfg.isBiomeAllowed(vanillaId)) {
             boolean hasWaterTag = vanillaResult.is(BiomeTags.IS_OCEAN)
@@ -103,7 +106,30 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
                     || lower.contains("kelp") || lower.contains("cave") || lower.contains("cavern")
                     || lower.contains("abyss") || lower.contains("deep_dark");
             if (!hasWaterTag && !waterOrCaveName) {
-                return;
+                float modTemp = vanillaResult.value().getBaseTemperature();
+                String targetId = col.biomeId();
+                boolean wantSnow = col.temp() < -0.25 || targetId.contains("snow") || targetId.contains("frozen")
+                        || targetId.contains("ice") || targetId.contains("jagged");
+                boolean wantHot = col.temp() > 0.55 || "minecraft:desert".equals(targetId)
+                        || "minecraft:badlands".equals(targetId) || "minecraft:savanna".equals(targetId);
+                boolean wantMountain = col.isMountain() || col.surfaceY() > col.seaLevel() + 45;
+
+                boolean climateMatches;
+                if (wantSnow) {
+                    climateMatches = (modTemp <= 0.15f);
+                } else if (wantHot) {
+                    climateMatches = (modTemp >= 0.85f);
+                } else {
+                    climateMatches = (modTemp > 0.10f && modTemp < 1.15f);
+                }
+
+                boolean elevMatches = !wantMountain
+                        || vanillaResult.is(BiomeTags.IS_MOUNTAIN)
+                        || (wantSnow && modTemp <= 0.05f);
+
+                if (climateMatches && elevMatches) {
+                    return;
+                }
             }
         }
 
