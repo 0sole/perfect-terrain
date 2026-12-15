@@ -19,7 +19,6 @@
     "perfectterrain.toggle.cave_world_off":  "Полный мир пещер: ВЫКЛ",
     "perfectterrain.search.settings":  "Поиск настроек...",
     "perfectterrain.search.biomes":  "Поиск биомов...",
-    "perfectterrain.search.preset_name":  "Название пресета...",
     "perfectterrain.preset.label":  "Пресет",
     "perfectterrain.preset.balanced":  "Ванилла+",
     "perfectterrain.preset.builders_plains":  "Равнины строителя",
@@ -82,7 +81,6 @@
     "perfectterrain.legend.deepslate":  "Deepslate",
     "perfectterrain.legend.cave":  "Cave",
     "perfectterrain.button.save":  "Сохр.",
-    "perfectterrain.button.copy_code":  "Коп. код",
     "perfectterrain.button.paste_code":  "Вставить",
     "perfectterrain.button.reset":  "Сброс",
     "perfectterrain.button.biomes_all_on":  "Вкл. все",
@@ -165,5 +163,11 @@
     "perfectterrain.button.randomize_all":  "Случайные настройки",
     "perfectterrain.hover.spawn_custom":  "Спавн (%s, %s) [Свой]",
     "perfectterrain.toggle.custom_spawn_on":  "Свой спавн: ВКЛ (Метка)",
-    "perfectterrain.hover.spawn_auto":  "Спавн (%s, %s) [Перетащи]"
+    "perfectterrain.hover.spawn_auto":  "Спавн (%s, %s) [Перетащи]",
+    "perfectterrain.search.preset_name":  "Имя или код PT3:...",
+    "perfectterrain.tip.paste_code":  "Применяет код PT3: из буфера обмена (или из поля ввода выше).",
+    "perfectterrain.tip.copy_code":  "Копирует текущие настройки мира как код PT3: в буфер обмена.",
+    "perfectterrain.button.copy_code":  "Копир.",
+    "perfectterrain.tip.reset_all":  "Сбрасывает все ползунки, биомы и камеру к стандартным настройкам.",
+    "perfectterrain.preset.share_header":  "КОД НАСТРОЕК (PT3)"
 }

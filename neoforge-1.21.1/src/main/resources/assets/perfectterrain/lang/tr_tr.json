@@ -19,7 +19,6 @@
     "perfectterrain.toggle.cave_world_off":  "Tamamen Mağara Dünyası: KAPALI",
     "perfectterrain.search.settings":  "Ayar ara...",
     "perfectterrain.search.biomes":  "Biyom ara...",
-    "perfectterrain.search.preset_name":  "Kayıt adı yaz...",
     "perfectterrain.preset.label":  "Şablon",
     "perfectterrain.preset.balanced":  "Vanilla+",
     "perfectterrain.preset.builders_plains":  "İnşaat Ovası",
@@ -82,7 +81,6 @@
     "perfectterrain.legend.deepslate":  "Deepslate",
     "perfectterrain.legend.cave":  "Mağara",
     "perfectterrain.button.save":  "Kaydet",
-    "perfectterrain.button.copy_code":  "Kodu Kopyala",
     "perfectterrain.button.paste_code":  "Yapıştır",
     "perfectterrain.button.reset":  "Sıfırla",
     "perfectterrain.button.biomes_all_on":  "Hepsini Aç",
@@ -165,5 +163,11 @@
     "perfectterrain.button.randomize_all":  "Tüm Ayarları Rastgele Yap",
     "perfectterrain.hover.spawn_custom":  "Doğuş (%s, %s) [Özel]",
     "perfectterrain.toggle.custom_spawn_on":  "Özel Doğuş: AÇIK (Harita Pini)",
-    "perfectterrain.hover.spawn_auto":  "Doğuş (%s, %s) [Sürükleyip seç]"
+    "perfectterrain.hover.spawn_auto":  "Doğuş (%s, %s) [Sürükleyip seç]",
+    "perfectterrain.search.preset_name":  "İsim veya PT3: kodu...",
+    "perfectterrain.tip.paste_code":  "Panodaki (veya yukarıdaki kutudaki) PT3: kodunu tek tıkla dünyaya uygular.",
+    "perfectterrain.tip.copy_code":  "Mevcut arazi ve biyom ayarlarını PT3: kodu olarak panoya kopyalar.",
+    "perfectterrain.button.copy_code":  "Kopyala",
+    "perfectterrain.tip.reset_all":  "Tüm arazi ayarlarını, biyomları ve kamerayı varsayılana sıfırlar.",
+    "perfectterrain.preset.share_header":  "PAYLAŞIM KODU (PT3)"
 }

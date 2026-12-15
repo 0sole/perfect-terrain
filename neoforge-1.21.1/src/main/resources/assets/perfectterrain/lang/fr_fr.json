@@ -19,7 +19,6 @@
     "perfectterrain.toggle.cave_world_off":  "Monde de Grottes : NON",
     "perfectterrain.search.settings":  "Rechercher un réglage...",
     "perfectterrain.search.biomes":  "Rechercher un biome...",
-    "perfectterrain.search.preset_name":  "Nom du modèle...",
     "perfectterrain.preset.label":  "Modèle",
     "perfectterrain.preset.balanced":  "Vanilla+",
     "perfectterrain.preset.builders_plains":  "Plaines de Construction",
@@ -82,7 +81,6 @@
     "perfectterrain.legend.deepslate":  "Deepslate",
     "perfectterrain.legend.cave":  "Cave",
     "perfectterrain.button.save":  "Sauv.",
-    "perfectterrain.button.copy_code":  "Copier",
     "perfectterrain.button.paste_code":  "Coller",
     "perfectterrain.button.reset":  "Réinit.",
     "perfectterrain.button.biomes_all_on":  "Tout Activer",
@@ -165,5 +163,11 @@
     "perfectterrain.button.randomize_all":  "Tout Aléatoire",
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Perso]",
     "perfectterrain.toggle.custom_spawn_on":  "Spawn Perso : OUI (Pin)",
-    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Glisser]"
+    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Glisser]",
+    "perfectterrain.search.preset_name":  "Nom ou code PT3:...",
+    "perfectterrain.tip.paste_code":  "Applique un code PT3: depuis le presse-papiers (ou le champ ci-dessus).",
+    "perfectterrain.tip.copy_code":  "Copie vos réglages actuels en code PT3: dans le presse-papiers.",
+    "perfectterrain.button.copy_code":  "Copier",
+    "perfectterrain.tip.reset_all":  "Réinitialise tous les réglages, biomes et la caméra.",
+    "perfectterrain.preset.share_header":  "CODE DE PARTAGE (PT3)"
 }

@@ -19,7 +19,6 @@
     "perfectterrain.toggle.cave_world_off":  "Mundo de Cuevas: NO",
     "perfectterrain.search.settings":  "Buscar ajustes...",
     "perfectterrain.search.biomes":  "Buscar biomas...",
-    "perfectterrain.search.preset_name":  "Nombre de plantilla...",
     "perfectterrain.preset.label":  "Plantilla",
     "perfectterrain.preset.balanced":  "Vanilla+",
     "perfectterrain.preset.builders_plains":  "Llanuras de Construcción",
@@ -82,7 +81,6 @@
     "perfectterrain.legend.deepslate":  "Deepslate",
     "perfectterrain.legend.cave":  "Cave",
     "perfectterrain.button.save":  "Guardar",
-    "perfectterrain.button.copy_code":  "Copiar Cód.",
     "perfectterrain.button.paste_code":  "Pegar",
     "perfectterrain.button.reset":  "Restablecer",
     "perfectterrain.button.biomes_all_on":  "Activar Todos",
@@ -165,5 +163,11 @@
     "perfectterrain.button.randomize_all":  "Aleatorizar Todo",
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Fijo]",
     "perfectterrain.toggle.custom_spawn_on":  "Spawn Personalizado: SÍ",
-    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Arrastra]"
+    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Arrastra]",
+    "perfectterrain.search.preset_name":  "Nombre o código PT3:...",
+    "perfectterrain.tip.paste_code":  "Aplica un código PT3: desde el portapapeles (o desde la caja superior).",
+    "perfectterrain.tip.copy_code":  "Copia tus ajustes actuales como un código PT3: al portapapeles.",
+    "perfectterrain.button.copy_code":  "Copiar",
+    "perfectterrain.tip.reset_all":  "Restablece todos los ajustes, biomas y cámara a los valores predeterminados.",
+    "perfectterrain.preset.share_header":  "CÓDIGO (PT3)"
 }

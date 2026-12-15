@@ -416,21 +416,31 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
             topInputBox = new EditBox(font, ltX, inputY, leftInnerW - saveBtnW - 3, 18,
                     Component.translatable("perfectterrain.search.preset_name"));
             topInputBox.setHint(Component.translatable("perfectterrain.search.preset_name"));
-            topInputBox.setMaxLength(36);
+            topInputBox.setMaxLength(220);
             topInputBox.setValue(presetNameInput);
             topInputBox.setResponder(s -> presetNameInput = s);
             fixedWidgets.add(topInputBox);
 
             fixedWidgets.add(Button.builder(Component.translatable("perfectterrain.button.save"), b -> {
-                String name = presetNameInput.trim();
-                if (name.isEmpty()) {
+                String text = presetNameInput.trim();
+                if (text.isEmpty()) {
                     showStatus(Component.translatable("perfectterrain.status.enter_name").getString());
                     return;
                 }
-                if (PresetLibrary.save(getConfigDir(), name, config)) {
+                TerrainConfig fromBox = TerrainConfig.fromShareCode(text);
+                if (fromBox != null) {
+                    config.copyFrom(fromBox);
+                    presetNameInput = "";
+                    showStatus(Component.translatable("perfectterrain.status.pasted").getString());
+                    recenterSideYOnTerrain();
+                    rebuildWidgets();
+                    requestLiveRender();
+                    return;
+                }
+                if (PresetLibrary.save(getConfigDir(), text, config)) {
                     presetNameInput = "";
                     reloadSavedPresets();
-                    showStatus(Component.translatable("perfectterrain.status.saved", name).getString());
+                    showStatus(Component.translatable("perfectterrain.status.saved", text).getString());
                     rebuildWidgets();
                 }
             }).bounds(ltX + leftInnerW - saveBtnW, inputY, saveBtnW, 18).build());
@@ -840,17 +850,30 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
             }
 
         } else {
+            curY = addSectionHeader(curY, "perfectterrain.preset.share_header", ACCENT_WATER);
             int thirdW = (itemW - 6) / 3;
-            scrollableWidgets.add(Button.builder(Component.translatable("perfectterrain.button.copy_code"), b -> {
+            scrollableWidgets.add(new AccentButton(itemX, curY, thirdW, rowH,
+                    Component.translatable("perfectterrain.button.copy_code"), 0xFF9BE8FF,
+                    Component.translatable("perfectterrain.tip.copy_code"), () -> {
                 Minecraft.getInstance().keyboardHandler.setClipboard(config.toShareCode());
                 showStatus(Component.translatable("perfectterrain.status.copied").getString());
-            }).bounds(itemX, curY, thirdW, rowH).build());
+            }));
 
-            scrollableWidgets.add(Button.builder(Component.translatable("perfectterrain.button.paste_code"), b -> {
-                String clip = Minecraft.getInstance().keyboardHandler.getClipboard();
-                TerrainConfig parsed = TerrainConfig.fromShareCode(clip);
+            scrollableWidgets.add(new AccentButton(itemX + thirdW + 3, curY, thirdW, rowH,
+                    Component.translatable("perfectterrain.button.paste_code"), 0xFF88FF99,
+                    Component.translatable("perfectterrain.tip.paste_code"), () -> {
+                TerrainConfig parsed = TerrainConfig.fromShareCode(presetNameInput.trim());
+                boolean usedBox = (parsed != null);
+                if (parsed == null) {
+                    String clip = Minecraft.getInstance().keyboardHandler.getClipboard();
+                    parsed = TerrainConfig.fromShareCode(clip);
+                }
                 if (parsed != null) {
                     config.copyFrom(parsed);
+                    if (usedBox) {
+                        presetNameInput = "";
+                        if (topInputBox != null) topInputBox.setValue("");
+                    }
                     showStatus(Component.translatable("perfectterrain.status.pasted").getString());
                     recenterSideYOnTerrain();
                     rebuildScrollableOnly();
@@ -858,9 +881,11 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
                 } else {
                     showStatus(Component.translatable("perfectterrain.status.invalid_code").getString());
                 }
-            }).bounds(itemX + thirdW + 3, curY, thirdW, rowH).build());
+            }));
 
-            scrollableWidgets.add(Button.builder(Component.translatable("perfectterrain.button.reset"), b -> {
+            scrollableWidgets.add(new AccentButton(itemX + (thirdW + 3) * 2, curY, itemW - (thirdW + 3) * 2, rowH,
+                    Component.translatable("perfectterrain.button.reset"), 0xFFFFB088,
+                    Component.translatable("perfectterrain.tip.reset_all"), () -> {
                 config.excludedBiomes.clear();
                 config.applyPreset(TerrainConfig.Preset.BALANCED);
                 centerX = 0; centerZ = 0;
@@ -870,7 +895,7 @@ public final class PerfectTerrainStudioWidget extends AbstractWidget {
                 recenterSideYOnTerrain();
                 rebuildScrollableOnly();
                 requestLiveRender();
-            }).bounds(itemX + (thirdW + 3) * 2, curY, itemW - (thirdW + 3) * 2, rowH).build());
+            }));
             curY += rowH + 8;
 
             curY = addSectionHeader(curY, "perfectterrain.preset.saved_header", ACCENT_UNDERGROUND);

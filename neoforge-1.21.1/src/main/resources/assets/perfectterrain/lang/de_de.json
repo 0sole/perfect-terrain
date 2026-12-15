@@ -19,7 +19,6 @@
     "perfectterrain.toggle.cave_world_off":  "Vollständige Höhlenwelt: AUS",
     "perfectterrain.search.settings":  "Einstellungen suchen...",
     "perfectterrain.search.biomes":  "Biome suchen...",
-    "perfectterrain.search.preset_name":  "Vorlagenname...",
     "perfectterrain.preset.label":  "Vorlage",
     "perfectterrain.preset.balanced":  "Vanilla+",
     "perfectterrain.preset.builders_plains":  "Bauebenen",
@@ -82,7 +81,6 @@
     "perfectterrain.legend.deepslate":  "Deepslate",
     "perfectterrain.legend.cave":  "Cave",
     "perfectterrain.button.save":  "Speich.",
-    "perfectterrain.button.copy_code":  "Code kop.",
     "perfectterrain.button.paste_code":  "Einfügen",
     "perfectterrain.button.reset":  "Reset",
     "perfectterrain.button.biomes_all_on":  "Alle AN",
@@ -165,5 +163,11 @@
     "perfectterrain.button.randomize_all":  "Alles Zufällig",
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Fix]",
     "perfectterrain.toggle.custom_spawn_on":  "Eigener Spawn: AN (Pin)",
-    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Ziehen]"
+    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Ziehen]",
+    "perfectterrain.search.preset_name":  "Name oder PT3:-Code...",
+    "perfectterrain.tip.paste_code":  "Wendet einen PT3:-Code aus der Zwischenablage (oder dem Feld oben) an.",
+    "perfectterrain.tip.copy_code":  "Kopiert deine aktuellen Einstellungen als PT3:-Code in die Zwischenablage.",
+    "perfectterrain.button.copy_code":  "Kopieren",
+    "perfectterrain.tip.reset_all":  "Setzt alle Einstellungen, Biome und die Kamera zurück.",
+    "perfectterrain.preset.share_header":  "TEILEN-CODE (PT3)"
 }

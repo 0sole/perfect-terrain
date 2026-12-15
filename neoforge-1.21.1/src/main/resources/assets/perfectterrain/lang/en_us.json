@@ -19,7 +19,6 @@
     "perfectterrain.toggle.cave_world_off":  "Full Cave World: OFF",
     "perfectterrain.search.settings":  "Search settings...",
     "perfectterrain.search.biomes":  "Search biomes...",
-    "perfectterrain.search.preset_name":  "Preset name...",
     "perfectterrain.preset.label":  "Preset",
     "perfectterrain.preset.balanced":  "Vanilla+",
     "perfectterrain.preset.builders_plains":  "Builder\u0027s Plains",
@@ -82,7 +81,6 @@
     "perfectterrain.legend.deepslate":  "Deepslate",
     "perfectterrain.legend.cave":  "Cave",
     "perfectterrain.button.save":  "Save",
-    "perfectterrain.button.copy_code":  "Copy Code",
     "perfectterrain.button.paste_code":  "Paste",
     "perfectterrain.button.reset":  "Reset",
     "perfectterrain.button.biomes_all_on":  "All ON",
@@ -165,5 +163,11 @@
     "perfectterrain.button.randomize_all":  "Randomize All Settings",
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Custom]",
     "perfectterrain.toggle.custom_spawn_on":  "Custom Spawn: ON (Map Pin)",
-    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Drag to set]"
+    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Drag to set]",
+    "perfectterrain.search.preset_name":  "Name or PT3: code...",
+    "perfectterrain.tip.paste_code":  "Applies a PT3: share code directly from your clipboard (or from the text box above).",
+    "perfectterrain.tip.copy_code":  "Copies your current terrain \u0026 biome settings as a PT3: share code to your clipboard.",
+    "perfectterrain.button.copy_code":  "Copy",
+    "perfectterrain.tip.reset_all":  "Resets all terrain sliders, biomes, and camera back to Balanced defaults.",
+    "perfectterrain.preset.share_header":  "SHARE CODE (PT3)"
 }

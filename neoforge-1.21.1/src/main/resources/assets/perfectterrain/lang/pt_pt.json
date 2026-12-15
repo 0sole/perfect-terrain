@@ -19,7 +19,6 @@
     "perfectterrain.toggle.cave_world_off":  "Mundo de Cavernas: INATIVO",
     "perfectterrain.search.settings":  "Pesquisar definições...",
     "perfectterrain.search.biomes":  "Pesquisar biomas...",
-    "perfectterrain.search.preset_name":  "Nome da predefinição...",
     "perfectterrain.preset.label":  "Predefinição",
     "perfectterrain.preset.balanced":  "Vanilla+",
     "perfectterrain.preset.builders_plains":  "Planícies de Construção",
@@ -82,7 +81,6 @@
     "perfectterrain.legend.deepslate":  "Deepslate",
     "perfectterrain.legend.cave":  "Cave",
     "perfectterrain.button.save":  "Guardar",
-    "perfectterrain.button.copy_code":  "Copiar Cód.",
     "perfectterrain.button.paste_code":  "Colar",
     "perfectterrain.button.reset":  "Repor",
     "perfectterrain.button.biomes_all_on":  "Ativar Todos",
@@ -165,5 +163,11 @@
     "perfectterrain.button.randomize_all":  "Aleatorizar Tudo",
     "perfectterrain.hover.spawn_custom":  "Spawn (%s, %s) [Fixo]",
     "perfectterrain.toggle.custom_spawn_on":  "Spawn Personalizado: SIM",
-    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Arraste]"
+    "perfectterrain.hover.spawn_auto":  "Spawn (%s, %s) [Arraste]",
+    "perfectterrain.search.preset_name":  "Nome ou código PT3:...",
+    "perfectterrain.tip.paste_code":  "Aplica um código PT3: da área de transferência (ou da caixa acima).",
+    "perfectterrain.tip.copy_code":  "Copia as definições atuais como um código PT3: para a área de transferência.",
+    "perfectterrain.button.copy_code":  "Copiar",
+    "perfectterrain.tip.reset_all":  "Repõe todas as definições, biomas e câmara para o padrão.",
+    "perfectterrain.preset.share_header":  "CÓDIGO (PT3)"
 }
